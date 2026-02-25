@@ -1,10 +1,10 @@
-# Astro Starter Kit: Basics
+# ttsite
 
 ```sh
 npm create astro@latest -- --template basics
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+复古风格摄影与日志站点。
 
 ## 🚀 Project Structure
 

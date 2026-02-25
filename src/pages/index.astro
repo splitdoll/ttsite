@@ -1,11 +1,381 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const siteTitle = 'TT · 复古摄影与日志';
+const siteDescription = '摄影作品、旅行片段与日常记录的复古风格站点。';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title={siteTitle} description={siteDescription}>
+  <div class="page">
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">TT-SITE 1.0</p>
+        <h1>复古暗房里的时间切片</h1>
+        <p class="lede">
+          这里是摄影作品、旅行手记与生活日志的合集。用胶片的颗粒感，
+          把日子定格成一张张可翻阅的卡片。
+        </p>
+        <div class="hero__actions">
+          <a class="button" href="#gallery">查看摄影</a>
+          <a class="button ghost" href="#journal">阅读日志</a>
+        </div>
+      </div>
+      <aside class="hero__panel">
+        <div class="panel__frame">
+          <p class="panel__title">本周暗房冲洗</p>
+          <ul>
+            <li>📷 城市夜景 · ISO 800</li>
+            <li>🎞️ 海岸光影 · 35mm</li>
+            <li>🧳 长途旅行 · 手写札记</li>
+          </ul>
+          <p class="panel__stamp">更新：2026.02.25</p>
+        </div>
+      </aside>
+    </header>
+
+    <nav class="nav">
+      <a href="#gallery">摄影作品</a>
+      <a href="#journal">日志精选</a>
+      <a href="#about">站点故事</a>
+      <a href="#roadmap">1.0 规划</a>
+    </nav>
+
+    <section id="gallery" class="section">
+      <div class="section__head">
+        <h2>摄影作品 · Film Notes</h2>
+        <p>用系列记录光线与情绪，每一组都是一次时间旅行。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>午夜街角</h3>
+          <p>霓虹与雨水相遇，城市在夜里变得温柔。</p>
+          <span>2026 · 城市系列</span>
+        </article>
+        <article class="card">
+          <h3>远方海岸</h3>
+          <p>风带着盐味，慢快门记录海浪的呼吸。</p>
+          <span>2025 · 旅途系列</span>
+        </article>
+        <article class="card">
+          <h3>旧书店日光</h3>
+          <p>下午三点，光线落在书页，像一首短诗。</p>
+          <span>2025 · 日常系列</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="journal" class="section alt">
+      <div class="section__head">
+        <h2>日志精选 · Journal</h2>
+        <p>记录路上看到的风景与心情，留给未来的自己。</p>
+      </div>
+      <div class="journal">
+        <article>
+          <h3>在旧唱片店听见过去</h3>
+          <p>一张张唱片像时间的切片，指针划过就听见过去的声音。</p>
+          <span>2026.02.10</span>
+        </article>
+        <article>
+          <h3>夜晚的屋顶与胶片</h3>
+          <p>曝光过度的天空像一块布，把城市轻轻盖住。</p>
+          <span>2026.01.21</span>
+        </article>
+        <article>
+          <h3>旧报纸上的旅行地图</h3>
+          <p>在报纸边角写下下一段旅程的目的地。</p>
+          <span>2025.12.28</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section__head">
+        <h2>站点故事 · About</h2>
+        <p>一个用镜头记录生活、用文字收纳记忆的小站。</p>
+      </div>
+      <div class="about">
+        <p>
+          这里会持续更新摄影系列与手写风日志，风格偏复古、
+          颗粒、暖色调。希望像翻阅一本旧杂志一样，慢慢看。
+        </p>
+        <div class="badge">📷 Film · 日常 · 旅行</div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section alt">
+      <div class="section__head">
+        <h2>1.0 规划 · Roadmap</h2>
+        <p>明确内容结构与更新节奏，让站点稳定上线。</p>
+      </div>
+      <ul class="roadmap">
+        <li><span>01</span> 首页与风格基调（已完成）</li>
+        <li><span>02</span> 摄影作品页：系列列表 + 单篇详情</li>
+        <li><span>03</span> 日志页：按时间轴归档 + 标签</li>
+        <li><span>04</span> 关于页：器材、旅行地图与联系方式</li>
+        <li><span>05</span> SEO 与站点地图 + RSS</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 TT-SITE · Retro Film Journal</p>
+      <div class="footer__links">
+        <a href="mailto:hello@tt-site.com">联系</a>
+        <a href="#gallery">返回顶部</a>
+      </div>
+    </footer>
+  </div>
 </Layout>
+
+<style>
+  .page {
+    position: relative;
+    z-index: 2;
+    padding: 64px clamp(20px, 4vw, 64px) 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+    color: var(--ink);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 40px;
+    border-radius: 16px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: "Playfair Display", "Noto Sans SC", serif;
+    font-size: clamp(32px, 4vw, 52px);
+    margin: 0 0 16px;
+    line-height: 1.15;
+  }
+
+  .lede {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #4a5561;
+    margin: 0 0 24px;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .button {
+    padding: 10px 20px;
+    background: var(--accent);
+    color: #ffffff;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 16px rgba(91, 122, 107, 0.2);
+  }
+
+  .button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 18px rgba(91, 122, 107, 0.25);
+  }
+
+  .button.ghost {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    box-shadow: none;
+  }
+
+  .hero__panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .panel__frame {
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 12px;
+    background: #f8f6f2;
+    min-height: 220px;
+    width: 100%;
+  }
+
+  .panel__title {
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+
+  .panel__frame ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+    color: #4a5561;
+    line-height: 1.6;
+  }
+
+  .panel__stamp {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 28px 0 0;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #ffffff;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .section {
+    margin-top: 64px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+
+  .section.alt {
+    background: #f2f1ee;
+  }
+
+  .section__head h2 {
+    margin: 0 0 10px;
+    font-size: 26px;
+  }
+
+  .section__head p {
+    margin: 0 0 24px;
+    color: #4a5561;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    background: #ffffff;
+    min-height: 170px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .card span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .journal {
+    display: grid;
+    gap: 18px;
+  }
+
+  .journal article {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+
+  .journal h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+  }
+
+  .journal span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .about {
+    display: grid;
+    gap: 16px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .badge {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    font-weight: 600;
+    width: fit-content;
+  }
+
+  .roadmap {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .roadmap li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+  }
+
+  .roadmap span {
+    font-size: 16px;
+    color: var(--accent-2);
+    font-weight: 600;
+  }
+
+  .footer {
+    margin-top: 64px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer__links {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 720px) {
+    .page {
+      padding: 40px 18px 64px;
+    }
+
+    .nav {
+      border-radius: 16px;
+    }
+  }
+</style>
